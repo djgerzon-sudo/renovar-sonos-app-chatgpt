@@ -522,8 +522,7 @@ class PlayerViewModel(application: Application) : AndroidViewModel(application) 
             queue = queue.filter { queued -> found.any { it.id == queued.id } }
             if (currentTrack != null && found.none { it.id == currentTrack?.id }) currentTrack = null
             restoreQueue()
-            playlists = playlists.map { p -> p.copy(trackIds = p.trackIds.filter { id -> found.any { it.id == id } }) }
-            persistPlaylists()
+            // Un escaneo parcial no debe borrar canciones de las playlists guardadas.
             persistQueue()
             scanState = if (found.isEmpty()) {
                 "No se encontró música en el almacenamiento"
